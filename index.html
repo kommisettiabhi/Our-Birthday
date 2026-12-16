@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Abhinav & Susmitha | Our Special Day</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- TOP PROGRESS BAR -->
+  <div class="top-progress">
+    <div id="progressBar"></div>
+  </div>
+
+  <main id="journey">
+
+    <!-- =================================
+         SCREEN 1: OUR SPECIAL INVITATION
+    ================================== -->
+
+    <section class="screen invitation active" id="screen1">
+
+      <div class="invite-decoration decor-one">✿</div>
+      <div class="invite-decoration decor-two">♡</div>
+      <div class="invite-decoration decor-three">✧</div>
+
+      <div class="invite-card">
+
+        <p class="eyebrow">A DATE THAT BELONGS TO US</p>
+
+        <div class="small-line"></div>
+
+        <p class="invite-intro">
+          To my favourite person,
+        </p>
+
+        <h1>
+          December 22.<br>
+          <em>Our day.</em>
+        </h1>
+
+        <div class="date-stamp">
+          <span>22</span>
+          <small>DECEMBER</small>
+        </div>
+
+        <p class="invite-names">
+          ABHINAV <span>×</span> SUSMITHA
+        </p>
+
+        <p class="invite-description">
+          The world calls it December 22.<br>
+          <strong>We call it OUR DAY.</strong><br>
+          Two birthdays, one celebration,<br>
+          and a beautiful story written together.
+        </p>
+
+        <p class="invite-special">
+          "One date, two reasons to celebrate,<br>
+          and a million reasons to smile."
+        </p>
+
+        <button class="primary-btn" onclick="goToScreen(2)">
+          Discover our story <span>→</span>
+        </button>
+
+        <p class="bottom-note">
+          A little world made just for us ♡
+        </p>
+
+      </div>
+
+      <div class="side-note">
+        22 · 12 · OUR SPECIAL DAY
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         SCREEN 2: OUR PHOTO MEMORIES
+    ================================== -->
+
+    <section class="screen memories" id="screen2">
+
+      <header class="screen-header">
+
+        <p class="eyebrow">
+          CHAPTER ONE · THE MEMORIES
+        </p>
+
+        <h2>
+          Little moments,<br>
+          <em>big feelings.</em>
+        </h2>
+
+        <p class="section-description">
+          Every picture has a story.
+          These are some of my favourites.
+        </p>
+
+      </header>
+
+
+      <div class="photo-wall">
+
+        <figure class="polaroid p1"
+          onclick="openPhoto('images/photo1.jpg', 'A memory I never want to forget.')">
+
+          <img src="images/photo1.jpg" alt="Our memory one">
+
+          <figcaption>
+            My favourite moment ♡
+          </figcaption>
+
+        </figure>
+
+
+        <figure class="polaroid p2"
+          onclick="openPhoto('images/photo2.jpg', 'Some moments are simply priceless.')">
+
+          <img src="images/photo2.jpg" alt="Our memory two">
+
+          <figcaption>
+            Just us, being us
+          </figcaption>
+
+        </figure>
+
+
+        <figure class="polaroid p3"
+          onclick="openPhoto('images/photo3.jpg', 'A smile that makes everything better.')">
+
+          <img src="images/photo3.jpg" alt="Our memory three">
+
+          <figcaption>
+            That beautiful smile
+          </figcaption>
+
+        </figure>
+
+
+        <figure class="polaroid p4"
+          onclick="openPhoto('images/photo4.jpg', 'One more reason to smile.')">
+
+          <img src="images/photo4.jpg" alt="Our memory four">
+
+          <figcaption>
+            Forever in my heart
+          </figcaption>
+
+        </figure>
+
+
+        <figure class="polaroid p5"
+          onclick="openPhoto('images/photo5.jpg', 'I wish I could relive this moment.')">
+
+          <img src="images/photo5.jpg" alt="Our memory five">
+
+          <figcaption>
+            One for the album
+          </figcaption>
+
+        </figure>
+
+
+        <figure class="polaroid p6"
+          onclick="openPhoto('images/photo6.jpg', 'And many more memories to come.')">
+
+          <img src="images/photo6.jpg" alt="Our memory six">
+
+          <figcaption>
+            To many more ♡
+          </figcaption>
+
+        </figure>
+
+      </div>
+
+
+      <p class="tap-hint">
+        Tap any photograph to see it closer
+      </p>
+
+
+      <div class="screen-nav">
+
+        <button class="back-btn" onclick="goToScreen(1)">
+          ← Back
+        </button>
+
+        <button class="primary-btn" onclick="goToScreen(3)">
+          Read something special →
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- PHOTO FULL-SCREEN VIEWER -->
+
+    <div class="photo-modal"
+         id="photoModal"
+         onclick="closePhoto()">
+
+      <button class="modal-close" aria-label="Close">
+        ×
+      </button>
+
+      <img id="modalImage" src="" alt="Selected memory">
+
+      <p id="modalCaption"></p>
+
+    </div>
+
+
+    <!-- =================================
+         SCREEN 3: VINTAGE LOVE LETTER
+    ================================== -->
+
+    <section class="screen letter-screen" id="screen3">
+
+      <!-- ROSE DECORATIONS -->
+
+      <div class="rose rose-left">🌹</div>
+
+      <div class="rose rose-right">🌹</div>
+
+      <div class="rose-petals" aria-hidden="true">
+
+        <span>🌸</span>
+        <span>🌹</span>
+        <span>🌸</span>
+        <span>🌹</span>
+        <span>🌸</span>
+        <span>🌹</span>
+        <span>🌸</span>
+        <span>🌹</span>
+
+      </div>
+
+
+      <div class="letter-heading">
+
+        <p class="eyebrow">
+          CHAPTER TWO · A MESSAGE FROM MY HEART
+        </p>
+
+        <h2>
+          Words I want you <em>to keep.</em>
+        </h2>
+
+        <p>
+          Some feelings deserve more than a simple message.
+        </p>
+
+      </div>
+
+
+      <!-- VINTAGE LETTER -->
+
+      <article class="vintage-letter">
+
+        <div class="letter-top">
+
+          <span>
+            22 · 12 · OUR DAY
+          </span>
+
+          <span class="letter-stamp">
+            ♡
+          </span>
+
+        </div>
+
+
+        <div class="letter-decoration">
+          ❦
+        </div>
+
+
+        <p class="letter-date">
+          My dearest Susmitha,
+        </p>
+
+
+        <h3>
+          To the person who makes ordinary days special,
+        </h3>
+
+
+        <p>
+          I sometimes wonder how a single date can become so meaningful.
+
+          <strong>
+            December 22 was already special because it was our birthday,
+            but now it means something even more beautiful to me.
+          </strong>
+        </p>
+
+
+        <p>
+          It reminds me of you, of us, and of all the little moments
+          that make our story worth remembering. From silly conversations
+          to unforgettable memories, every little thing has its own
+          place in my heart.
+        </p>
+
+
+        <p>
+          I may not always find the perfect words, but I hope you
+          always know this:
+
+          <strong>
+            You are someone I am genuinely grateful to have in my life.
+          </strong>
+        </p>
+
+
+        <p>
+          On our special day, I wish you endless happiness, beautiful
+          opportunities, countless smiles, and all the love you deserve.
+
+          May we create many more December 22 memories together.
+        </p>
+
+
+        <p class="letter-highlight">
+          Two birthdays. One date.
+          One beautiful reason to celebrate us. ♡
+        </p>
+
+
+        <div class="letter-signoff">
+
+          <p>
+            With all my love,
+          </p>
+
+          <span>
+            Abhinav
+          </span>
+
+          <div class="letter-heart">
+            ♥
+          </div>
+
+        </div>
+
+
+        <div class="letter-bottom">
+
+          <span>
+            WRITTEN WITH LOVE
+          </span>
+
+          <span>
+            FOREVER & ALWAYS
+          </span>
+
+        </div>
+
+      </article>
+
+
+      <div class="letter-screen-nav">
+
+        <button class="back-btn" onclick="goToScreen(2)">
+          ← Back to memories
+        </button>
+
+        <button class="primary-btn" onclick="goToScreen(4)">
+          Let's celebrate →
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         SCREEN 4: BIRTHDAY CELEBRATION
+    ================================== -->
+
+    <section class="screen birthday-screen" id="screen4">
+
+
+      <div class="birthday-copy">
+
+        <p class="eyebrow">
+          CHAPTER THREE · THE CELEBRATION
+        </p>
+
+        <h2>
+          Two hearts.<br>
+          <em>One celebration.</em>
+        </h2>
+
+        <p>
+          Make a wish, close your eyes,
+          and let's celebrate our special day!
+        </p>
+
+      </div>
+
+
+      <div class="cake-area">
+
+        <div class="cake-message" id="cakeMessage">
+          Make a wish! ✨
+        </div>
+
+
+        <!-- CANDLES -->
+
+        <div class="candles">
+
+          <div class="candle candle-one">
+
+            <div class="flame"></div>
+
+            <div class="wick"></div>
+
+          </div>
+
+
+          <div class="candle candle-two">
+
+            <div class="flame"></div>
+
+            <div class="wick"></div>
+
+          </div>
+
+        </div>
+
+
+        <!-- CAKE -->
+
+        <div class="cake">
+
+          <div class="icing"></div>
+
+          <div class="cake-top"></div>
+
+          <div class="cake-middle"></div>
+
+          <div class="cake-bottom"></div>
+
+          <div class="cake-plate"></div>
+
+        </div>
+
+
+        <p class="cake-hint" id="cakeHint">
+          Click the button to blow out the candles
+        </p>
+
+
+        <button
+          class="primary-btn"
+          id="blowButton"
+          onclick="blowCandles()">
+
+          Blow out the candles ✨
+
+        </button>
+
+      </div>
+
+
+      <div class="screen-nav">
+
+        <button class="back-btn" onclick="goToScreen(3)">
+          ← Back
+        </button>
+
+        <button class="text-btn" onclick="goToScreen(5)">
+          One last surprise →
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         SCREEN 5: FINAL SURPRISE
+    ================================== -->
+
+    <section class="screen final-screen" id="screen5">
+
+      <div class="final-sparkle sparkle-one">
+        ✦
+      </div>
+
+      <div class="final-sparkle sparkle-two">
+        ✧
+      </div>
+
+      <div class="final-sparkle sparkle-three">
+        ♡
+      </div>
+
+
+      <div class="final-content">
+
+        <p class="eyebrow">
+          THE LAST CHAPTER · BUT NEVER THE END
+        </p>
+
+
+        <p class="final-pretitle">
+          Happy Birthday,
+        </p>
+
+
+        <h1>
+          Abhinav <span>&</span><br>
+          Susmitha
+        </h1>
+
+
+        <div class="final-divider">
+          ♡
+        </div>
+
+
+        <p class="final-quote">
+
+          "May we keep collecting moments,<br>
+
+          creating memories, and choosing happiness<br>
+
+          together — today and always."
+
+        </p>
+
+
+        <p class="final-signature">
+          Forever cheering for us,
+        </p>
+
+
+        <p class="signature-name">
+          Abhinav ♡
+        </p>
+
+
+        <button class="primary-btn replay-btn"
+                onclick="replayJourney()">
+
+          Experience it again ↻
+
+        </button>
+
+      </div>
+
+
+      <div class="final-footer">
+        MADE WITH LOVE · JUST FOR YOU
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- CONFETTI CONTAINER -->
+
+  <div class="confetti-container" id="confettiContainer"></div>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script src="script.js"></script>
+
+</body>
+</html>
